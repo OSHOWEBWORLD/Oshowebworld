@@ -1,0 +1,103 @@
+.ww-bar, .ww-bar>div, .ww-bar button, .ww-head, .ww-symbol, #wwPrompt, .ww-result>div, .ww-result button, #wwStars {
+  display:flex; align-items:center; gap:8px;
+}
+.ww-bar {justify-content:space-between; margin:16px 0; color:var(--sub); font-size:14px; font-weight:550}
+.ww-bar+section.hero {margin-top:0}
+.ww-bar>div {gap:20px}
+.ww-bar button {min-height:38px}
+.ww-bar .i {width:17px;height:17px}
+.ww-bar .ww-ask {color:var(--accent); background:color-mix(in srgb,var(--accent) 11%,transparent);padding:0 15px;border-radius:30px}
+.ww-bar button:hover,.ww button:hover,.ww a:hover {color:var(--accent)}
+#wwStats i {height:7px;width:7px; border-radius:50%;background:var(--sub)}
+#wwStats.live i {background:#4ab989;box-shadow:0 0 0 4px #4ab98916}
+#wwVisits:not(:empty) {border-left:1px solid var(--line);padding-left:12px;margin-left:4px}
+#wwVisits:empty {display:none}
+body:has(.ww[open]) {overflow:hidden}
+.ww {
+  margin:auto; background:var(--panel); color:var(--ink); padding:0;
+  border-radius:22px; border:1px solid var(--line); box-shadow:0 20px 100px #0005;
+  width:min(490px,94vw); max-width:96vw; max-height:90vh; max-height:90dvh; overscroll-behavior:contain;
+}
+.ww::backdrop {background:#060810ab;backdrop-filter:blur(5px)}
+.ww-head {padding:18px 20px;gap:10px;border-bottom:1px solid var(--line);flex:none}
+.ww-head h2 {font-size:27px; margin:4px 0 0}
+.ww-head .ico:first-of-type {margin-left:auto}
+.ww .ico {width:34px;height:34px;flex:none}
+.ww-symbol {background:var(--warm);color:var(--accent);border-radius:50%;width:42px;height:42px;justify-content:center;flex:none}
+.ww small, .ww-note {font-size:12px; color:var(--sub)}
+.ww-body {display:grid;gap:17px;padding:22px}
+.ww-body label,.ww-body legend {font-size:14px;font-weight:550}
+.ww-body :is(textarea,select),#wwPrompt {background:var(--base);border:1px solid var(--line);color:var(--ink);padding:11px;border-radius:13px;width:100%;font:inherit;font-size:16px;display:block;margin-top:6px}
+.ww-body textarea {resize:vertical;min-height:82px;max-height:30vh}
+.ww-body fieldset,.ww-body legend {padding:0;margin:0;border:0}
+.ww-body input[type=checkbox] {accent-color:var(--accent);width:17px;height:17px;margin:0 4px 0 0;vertical-align:middle}
+.ww-body .action:hover,#wwPrompt button:hover {color:var(--on);filter:brightness(1.07)}
+#wwStars {gap:3px}
+#wwStars button {color:var(--sub);font-size:29px;line-height:40px;width:36px}
+#wwStars .lit,#wwStars button:hover,#wwStatus,#wwInfoMsg,.ww-note button,#wwCopy {color:var(--accent)}
+#wwStatus:empty {display:none}
+#wwChat[open] {display:flex; flex-direction:column; height:min(665px,90dvh)}
+#wwLog {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:20px;background:var(--base);overflow-wrap:anywhere}
+.ww-me,.ww-answer {padding:12px 15px;background:var(--panel);border:1px solid var(--line);border-radius:16px 16px 16px 4px;max-width:96%;font-size:14px;line-height:1.6}
+.ww-me {align-self:flex-end; background:var(--warm);border-radius:16px 16px 4px 16px}
+.ww-answer button, .ww-answer a {font-weight:600; color:var(--accent)}
+.ww-answer button:hover,.ww-answer a:hover,.ww-note button:hover {text-decoration:underline}
+.ww-choice,.ww-result:not(:first-child) {display:block;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.ww-choice {display:flex;justify-content:space-between;gap:16px;text-align:left;width:100%}
+.ww-choice small {flex:none}
+.ww-result strong {display:block;font-size:16px;line-height:1.35;margin:4px 0}
+.ww-result>div {gap:4px 16px;flex-wrap:wrap}
+.ww-result .i {width:15px;height:15px}
+.ww-result button {min-height:36px;gap:5px}
+.ww-editions a {font-size:12px;color:var(--sub);font-weight:500}
+.ww-foot {border-top:1px solid var(--line);padding:14px 17px;flex:none}
+#wwOptions {display:flex;flex-wrap:wrap;gap:6px}
+#wwOptions button {border-radius:22px;border:1px solid var(--line);padding:7px 10px;font-size:12px}
+#wwPrompt {display:flex;gap:6px;margin:11px 0;padding:7px 7px 7px 12px}
+#wwPrompt input {flex:1;min-width:0;outline:none}
+#wwPrompt:focus-within {border-color:var(--accent)}
+#wwPrompt button {background:var(--accent);color:var(--on);border-radius:50%;padding:9px}
+.ww-note {text-align:center}
+@media(max-width:610px) {
+  .ww-bar {font-size:13px;flex-wrap:wrap;gap:3px;margin:10px 0}
+  .ww-bar>div {gap:14px}
+  .ww-bar .ww-ask {padding:0 10px}
+  #wwStats {font-size:12px;min-height:32px}
+  #wwStats.live {width:100%;justify-content:center}
+  .ww-body {padding:16px;gap:12px}
+  .ww-head {padding:12px;gap:6px}
+  .ww-head h2 {font-size:24px}
+  .ww-foot {padding:12px}
+  #wwLog {padding:12px}
+  .ww-me,.ww-answer {max-width:100%}
+}
+@media(max-width:400px) {
+  .ww-bar {font-size:12px;justify-content:space-between}
+  .ww-bar>div {gap:10px}
+  .ww-bar button {gap:5px}
+  .ww-bar button[data-comment] svg {display:none}
+  #wwStats {font-size:11px}
+}
+@media(max-height:540px) {
+  .ww-note,.ww-head small,#wwOptions {display:none}
+  .ww-head,.ww-foot {padding:6px 12px}
+  #wwPrompt {margin:0}
+}
+#rdMove {flex-shrink:0}
+.ww-result .ww-editions a {padding-block:4px}
+#wwAttach {overflow-wrap:anywhere}
+.ww-body fieldset {min-width:0}
+.ww-metrics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ww-metrics>div {padding:13px 15px;background:var(--warm);border-radius:14px;overflow-wrap:anywhere}
+.ww-metrics b {display:block;font:520 27px/1.2 News,serif;margin-top:6px;font-variant-numeric:tabular-nums}
+.ww-metrics>div:first-child b,.ww-score strong {color:var(--accent)}
+.ww-score,#wwPopular button {display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;font-size:14px}
+.ww-score {margin:15px 0 18px;flex-wrap:wrap}
+#wwNumbers h3 {font-size:15px;margin-bottom:5px}
+#wwPopular button {width:100%;padding:10px 0;border-bottom:1px solid var(--line)}
+#wwPopular small {flex:none}
+.ww-about {font-size:13px;color:var(--sub)}
+.ww-about summary {cursor:pointer;font-weight:600;color:var(--ink)}
+.ww-about p {margin-top:10px}
+#wwInfoMsg:empty {display:none}
+#wwInfo .ww-head {position:sticky;top:0;background:var(--panel);z-index:1}

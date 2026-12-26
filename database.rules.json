@@ -1,0 +1,68 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "webworld": {
+      "sessions": {
+        "$uid": {
+          ".read": "auth != null && auth.token.firebase.sign_in_provider === 'anonymous' && auth.uid === $uid",
+          ".write": "auth != null && auth.token.firebase.sign_in_provider === 'anonymous' && auth.uid === $uid && newData.exists()",
+          ".validate": "newData.hasChildren(['seen','key','day']) && (!data.child('rated').exists() || newData.child('rated').val() === true) && (newData.child('seen').val() === data.child('seen').val() || newData.parent().parent().child('active').child(newData.child('key').val()).val() === now)",
+          "seen": {
+            ".validate": "newData.isNumber() && (newData.val() === now || newData.val() === data.val())"
+          },
+          "day": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$/) && (newData.val() === data.val() || (!root.child('webworld/sessions').child(auth.uid).child('seen').exists() || root.child('webworld/sessions').child(auth.uid).child('seen').val() <= now - 1800000))"
+          },
+          "key": {
+            ".validate": "newData.isString() && newData.val().length === 36 && newData.val().matches(/^[-a-f0-9]+$/) && (newData.val() === data.val() || (!root.child('webworld/sessions').child(auth.uid).child('seen').exists() || root.child('webworld/sessions').child(auth.uid).child('seen').val() <= now - 1800000))"
+          },
+          "rated": {
+            ".validate": "newData.val() === true"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "active": {
+        ".indexOn": ".value",
+        ".read": "auth != null && auth.token.firebase.sign_in_provider === 'anonymous' && query.orderByValue && query.startAt != null && query.startAt >= now - 600000",
+        "$key": {
+          ".write": "auth != null && auth.token.firebase.sign_in_provider === 'anonymous' && newData.exists() && newData.isNumber()",
+          ".validate": "newData.val() === now && newData.parent().parent().child('sessions').child(auth.uid).child('seen').val() === now && newData.parent().parent().child('sessions').child(auth.uid).child('key').val() === $key"
+        }
+      },
+      "visits": {
+        ".read": "auth != null && auth.token.firebase.sign_in_provider === 'anonymous'",
+        ".write": "auth != null && auth.token.firebase.sign_in_provider === 'anonymous' && newData.exists() && (!root.child('webworld/sessions').child(auth.uid).child('seen').exists() || root.child('webworld/sessions').child(auth.uid).child('seen').val() <= now - 1800000)",
+        ".validate": "newData.isNumber() && ((!data.exists() && newData.val() === 1) || (data.isNumber() && newData.val() === data.val()+1)) && newData.parent().child('sessions').child(auth.uid).child('seen').val() === now"
+      },
+      "days": {
+        "$day": {
+          ".read": "auth != null && auth.token.firebase.sign_in_provider === 'anonymous'",
+          ".write": "auth != null && auth.token.firebase.sign_in_provider === 'anonymous' && newData.exists() && (!root.child('webworld/sessions').child(auth.uid).child('seen').exists() || root.child('webworld/sessions').child(auth.uid).child('seen').val() <= now - 1800000)",
+          ".validate": "newData.isNumber() && ((!data.exists() && newData.val() === 1) || (data.isNumber() && newData.val() === data.val()+1)) && $day.matches(/^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$/) && newData.parent().parent().child('sessions').child(auth.uid).child('seen').val() === now && newData.parent().parent().child('sessions').child(auth.uid).child('day').val() === $day"
+        }
+      },
+      "seconds": {
+        ".read": "auth != null && auth.token.firebase.sign_in_provider === 'anonymous'",
+        ".write": "auth != null && auth.token.firebase.sign_in_provider === 'anonymous' && newData.isNumber() && newData.val() % 1 === 0 && ((!data.exists() && newData.val() >= 1 && newData.val() <= 120) || (data.exists() && newData.val() > data.val() && newData.val() <= data.val() + 120))"
+      },
+      "plays": {
+        ".indexOn": ".value",
+        ".read": "auth != null && auth.token.firebase.sign_in_provider === 'anonymous' && query.orderByValue && query.limitToLast != null && query.limitToLast <= 3",
+        "$track": {
+          ".write": "auth != null && auth.token.firebase.sign_in_provider === 'anonymous' && $track.matches(/^[0-9][0-9]?[0-9]?-[0-9][0-9]?[0-9]?$/) && newData.isNumber() && ((!data.exists() && newData.val() === 1) || (data.exists() && newData.val() === data.val() + 1))"
+        }
+      },
+      "ratings": {
+        ".read": "auth != null && auth.token.firebase.sign_in_provider === 'anonymous'",
+        "$score": {
+          ".write": "auth != null && auth.token.firebase.sign_in_provider === 'anonymous' && newData.exists() && !root.child('webworld/sessions').child(auth.uid).child('rated').exists()",
+          ".validate": "newData.isNumber() && ((!data.exists() && newData.val() === 1) || (data.isNumber() && newData.val() === data.val()+1)) && $score.matches(/^s[1-5]$/) && newData.parent().parent().child('sessions').child(auth.uid).child('rated').val() === true"
+        }
+      }
+    }
+  }
+}

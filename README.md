@@ -35,7 +35,25 @@ The guide searches the included catalogue and links to available editions. It ca
 - These are approximate browser statistics. New devices, privacy settings, cleared storage and automated traffic can affect totals. They are unsuitable for billing or verified audience reporting. If the site grows, consider Firebase App Check and server-side aggregation. This edition does not initialize Google Analytics.
 - The web configuration is public. Keep private credentials and account passwords out of the published files.
 
+## Updating an existing site
+
+Keep your existing database and hosting address. From this ZIP, update `index.html`, `js/bootstrap.js`, `js/community.js` and `js/statistics.js` together. The updated bootstrap requests the new files with a version tag. The configuration, audio, guide and Formspree settings remain unchanged. The updated `data/database.rules.json` is compatible with the same database paths. If other features use this database, merge only the webworld section. Do not remove existing data or open public read/write access.
+
 ## Troubleshooting
+
+Tap the visitor count and select **Retry statistics** if it appears. The code in brackets identifies the operation. You can share the code without sending any IDs, tokens, or personal information.
+
+| Code | What to check |
+| --- | --- |
+| AUTH | Anonymous sign-in, web app configuration and Firebase SDK loading |
+| SESSION | Access to the current anonymous session on the configured database |
+| VISIT or PULSE | New visit or subsequent check-in. Compare the webworld rules with the bundled version |
+| ONLINE or TOTAL | Active browser query or total visits read. The other count can remain visible |
+| TODAY, TIME, TOP or RATING | Only the named detail failed to load |
+| AUDIO or VOTE | Listening or rating update. Feedback goes separately to Formspree |
+
+If all database requests are denied even though Anonymous sign-in is enabled, confirm you published to **Realtime Database** on **oshowebworld-default-rtdb**. Check whether App Check enforcement requires an app integration. This package does not initialize an App Check provider. Leave protection enabled and configure your registered provider if your project uses enforcement.
+
 
 If the counter says **Visitor counts**, tap it for details. Check anonymous sign-in and the published Realtime Database rules. The browser needs access to Firebase services and the Google SDK CDN. If the site is still showing the older version, check the Pages publishing folder and refresh. For a rejected message, the draft stays in the form and can be copied. Review the submission list before retrying after a timeout.
 
